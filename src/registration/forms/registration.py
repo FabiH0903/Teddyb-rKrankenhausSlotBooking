@@ -9,6 +9,7 @@ from helfertool.forms import CustomCaptchaTextInput
 
 from news.helper import news_add_email
 
+from .study import setup_study_fields, clean_study_fields
 from .widgets import ShiftTableRegistrationWidget
 from ..models import Helper, Shift
 
@@ -29,6 +30,8 @@ class RegisterForm(forms.ModelForm):
             "email",
             "mxid",
             "phone",
+            "study_program",
+            "matriculation_number",
             "shirt",
             "nutrition",
             "infection_instruction",
@@ -60,6 +63,9 @@ class RegisterForm(forms.ModelForm):
         # remove field for phone number?
         if not self.event.ask_phone:
             self.fields.pop("phone")
+
+        # remove or require fields for study program and matriculation number
+        setup_study_fields(self, self.event)
 
         # remove field for shirt?
         if not self.event.ask_shirt:
@@ -139,6 +145,9 @@ class RegisterForm(forms.ModelForm):
             raise ValidationError(
                 _("The public registration for this event is disabled. " "Use the form in the admin interface.")
             )
+
+        # matriculation number required for students
+        clean_study_fields(self)
 
         # check if shift was selected
         if not self.cleaned_data.get("shifts"):

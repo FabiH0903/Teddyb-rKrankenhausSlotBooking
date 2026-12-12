@@ -234,6 +234,11 @@ class Event(models.Model):
         verbose_name=_("Ask for phone number"),
     )
 
+    ask_study = models.BooleanField(
+        default=False,
+        verbose_name=_("Ask for study program and matriculation number"),
+    )
+
     ask_shirt = models.BooleanField(
         default=False,
         verbose_name=_("Ask for T-shirt size"),

@@ -102,6 +102,12 @@ def xlsx(buffer, event, jobs, date, include_sensitive):
             worksheet.write(0, column.next(), _("Mobile phone"), bold)
             worksheet.set_column(column.get(), column.get(), 20)
 
+        if event.ask_study:
+            worksheet.write(0, column.next(), _("Study program / apprenticeship"), bold)
+            worksheet.set_column(column.get(), column.get(), 25)
+            worksheet.write(0, column.next(), _("Matriculation number"), bold)
+            worksheet.set_column(column.get(), column.get(), 18)
+
         if event.ask_shirt:
             worksheet.write(0, column.next(), _("T-shirt"), bold)
             worksheet.set_column(column.get(), column.get(), 10)
@@ -159,6 +165,9 @@ def add_helpers(worksheet, row, column, event, job, helpers, multiple_shifts_for
         worksheet.write(row.get(), column.next(), escape(helper.email), cell_format)
         if event.ask_phone and include_sensitive:
             worksheet.write(row.get(), column.next(), escape(helper.phone), cell_format)
+        if event.ask_study:
+            worksheet.write(row.get(), column.next(), escape(str(helper.get_study_program_display())), cell_format)
+            worksheet.write(row.get(), column.next(), escape(helper.matriculation_number), cell_format)
         if event.ask_shirt:
             worksheet.write(row.get(), column.next(), escape(str(helper.get_shirt_display())), cell_format)
         if event.ask_nutrition:
