@@ -16,6 +16,7 @@ from ..permissions import (
     ACCESS_HELPER_VIEW_SENSITIVE,
     ACCESS_JOB_EDIT_HELPERS,
 )
+from .study import setup_study_fields, clean_study_fields
 from .widgets import ShiftTableWidget
 
 # we want to be able to run without psycopg2 for development
@@ -61,6 +62,9 @@ class HelperForm(forms.ModelForm):
         if not self.related_event.ask_phone:
             self.fields.pop("phone")
 
+        # remove or require fields for study program and matriculation number
+        setup_study_fields(self, self.related_event)
+
         # remove field for shirt?
         if not self.related_event.ask_shirt:
             self.fields.pop("shirt")
@@ -100,6 +104,9 @@ class HelperForm(forms.ModelForm):
 
     def clean(self):
         super().clean()
+
+        # matriculation number required for students
+        clean_study_fields(self)
 
         # restore sensitive data if no new value is given
         if self.mask_sensitive:

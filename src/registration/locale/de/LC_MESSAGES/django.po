@@ -2061,3 +2061,33 @@ msgstr "Schicht gelöscht"
 
 #~ msgid "Time (HH:MM)"
 #~ msgstr "Uhrzeit (HH:MM)"
+
+msgid "Human medicine"
+msgstr "Humanmedizin"
+
+msgid "Dentistry"
+msgstr "Zahnmedizin"
+
+msgid "Physician assistant"
+msgstr "Physician Assistant"
+
+msgid "Nursing apprenticeship"
+msgstr "Ausbildung Pflege"
+
+msgid "Pharmacy"
+msgstr "Pharmazie"
+
+msgid "Study program / apprenticeship"
+msgstr "Studiengang / Ausbildung"
+
+msgid "Matriculation number"
+msgstr "Matrikelnummer"
+
+msgid "Not required for nursing apprentices."
+msgstr "Für Auszubildende in der Pflege nicht nötig."
+
+msgid "Ask for study program and matriculation number"
+msgstr "Studiengang und Matrikelnummer abfragen"
+
+msgid "Please enter your matriculation number."
+msgstr "Bitte gib deine Matrikelnummer an."

@@ -90,6 +90,24 @@ class Helper(models.Model):
         (NUTRITION_OTHER, _("Other")),
     )
 
+    # choices for study program (used for Teddybaerkrankenhaus)
+    STUDY_HUMAN_MEDICINE = "HUMAN_MEDICINE"
+    STUDY_DENTISTRY = "DENTISTRY"
+    STUDY_PHYSICIAN_ASSISTANT = "PHYSICIAN_ASSISTANT"
+    STUDY_NURSING = "NURSING"
+    STUDY_PHARMACY = "PHARMACY"
+
+    STUDY_PROGRAM_CHOICES = (
+        (STUDY_HUMAN_MEDICINE, _("Human medicine")),
+        (STUDY_DENTISTRY, _("Dentistry")),
+        (STUDY_PHYSICIAN_ASSISTANT, _("Physician assistant")),
+        (STUDY_NURSING, _("Nursing apprenticeship")),
+        (STUDY_PHARMACY, _("Pharmacy")),
+    )
+
+    # programs without a matriculation number
+    STUDY_PROGRAMS_WITHOUT_MATRICULATION = (STUDY_NURSING,)
+
     id = models.UUIDField(
         primary_key=True,
         default=uuid.uuid4,
@@ -128,6 +146,20 @@ class Helper(models.Model):
     phone = models.CharField(
         max_length=200,
         verbose_name=_("Mobile phone"),
+    )
+
+    study_program = models.CharField(
+        max_length=30,
+        choices=STUDY_PROGRAM_CHOICES,
+        blank=True,
+        verbose_name=_("Study program / apprenticeship"),
+    )
+
+    matriculation_number = models.CharField(
+        max_length=20,
+        blank=True,
+        verbose_name=_("Matriculation number"),
+        help_text=_("Not required for nursing apprentices."),
     )
 
     comment = models.CharField(

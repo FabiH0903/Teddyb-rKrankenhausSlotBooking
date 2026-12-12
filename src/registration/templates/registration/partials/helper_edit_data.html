@@ -27,6 +27,18 @@
         </div>
     {% endif %}
 
+    {% if form.study_program %}
+        <div class="col-lg-6">
+                {% bootstrap_field form.study_program layout="floating" %}
+        </div>
+    {% endif %}
+
+    {% if form.matriculation_number %}
+        <div class="col-lg-6">
+                {% bootstrap_field form.matriculation_number layout="floating" %}
+        </div>
+    {% endif %}
+
     {% if form.shirt %}
         <div class="col-lg-6">
                 {% bootstrap_field form.shirt layout="floating" %}

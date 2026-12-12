@@ -42,6 +42,17 @@ Parameters:
                 {% endif %}
             {% endif %}
 
+            {% if helper.event.ask_study %}
+                <tr>
+                    <th scope="row">{% trans "Study program / apprenticeship" %}: </th>
+                    <td class="text-break">{{ helper.get_study_program_display }}</td>
+                </tr>
+                <tr>
+                    <th scope="row">{% trans "Matriculation number" %}: </th>
+                    <td class="text-break">{{ helper.matriculation_number }}</td>
+                </tr>
+            {% endif %}
+
             {% if helper.event.ask_shirt %}
                 <tr>
                     <th scope="row">{% trans "T-shirt" %}: </th>
